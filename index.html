@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uday Ratna Sekhar — Filmmaker · Video Editor · Content Creator</title>
+<script>document.documentElement.className+=' js';</script>
+<meta name="description" content="Portfolio of P Uday Ratna Sekhar — filmmaker, professional video editor, and content creator. Short films, YouTube shorts, and social edits.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#08080a; --surface:#111114; --surface-2:#191920;
+    --line:rgba(255,255,255,.09); --line-2:rgba(255,255,255,.16);
+    --text:#f3f1ec; --muted:#9a9aa4; --muted-2:#6e6e78;
+    --gold:#f4c76b; --gold-dim:#c8a24e; --red:#e23b2c;
+    --maxw:1120px;
+    --ease:cubic-bezier(.2,.7,.2,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  ::selection{background:var(--gold);color:#111}
+
+  /* film grain + vignette overlay */
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:9;
+    background:radial-gradient(120% 90% at 50% 0%,transparent 55%,rgba(0,0,0,.6) 100%);
+  }
+  body::after{
+    content:""; position:fixed; inset:-50%; pointer-events:none; z-index:9; opacity:.035;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    animation:grain 8s steps(6) infinite;
+  }
+  @keyframes grain{
+    0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-4%)}
+    60%{transform:translate(-3%,2%)}80%{transform:translate(4%,-2%)}100%{transform:translate(0,0)}
+  }
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+  /* NAV */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:20;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 24px; transition:background .3s var(--ease),backdrop-filter .3s,padding .3s;
+  }
+  nav.scrolled{background:rgba(8,8,10,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px 24px}
+  .brand{font-family:'Anton';letter-spacing:.5px;font-size:19px;text-transform:uppercase}
+  .brand span{color:var(--gold)}
+  .navlinks{display:flex;gap:28px}
+  .navlinks a{font-size:14px;color:var(--muted);font-weight:500;transition:color .2s}
+  .navlinks a:hover{color:var(--text)}
+  @media(max-width:720px){.navlinks{display:none}}
+
+  /* HERO */
+  header.hero{
+    min-height:100svh;display:flex;flex-direction:column;justify-content:center;
+    position:relative;padding:120px 0 60px;overflow:hidden;
+  }
+  .hero-bg{position:absolute;inset:0;z-index:0}
+  .hero-bg::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(60% 60% at 80% 10%,rgba(226,59,44,.22),transparent 60%),
+      radial-gradient(55% 55% at 10% 90%,rgba(244,199,107,.15),transparent 60%);
+  }
+  .hero-inner{position:relative;z-index:1}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;color:var(--gold);
+    font-size:13px;font-weight:600;letter-spacing:3px;text-transform:uppercase;margin-bottom:22px;
+  }
+  .eyebrow::before{content:"";width:34px;height:1px;background:var(--gold)}
+  h1.name{
+    font-family:'Anton';font-weight:400;text-transform:uppercase;line-height:.92;
+    font-size:clamp(48px,10vw,120px);letter-spacing:.5px;
+  }
+  h1.name .l2{color:transparent;-webkit-text-stroke:1.5px var(--gold-dim)}
+  .roles{
+    margin-top:24px;font-size:clamp(15px,2.4vw,22px);font-weight:600;color:var(--text);
+    display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;
+  }
+  .roles .dot{width:6px;height:6px;border-radius:50%;background:var(--red)}
+  .lede{margin-top:24px;max-width:620px;color:var(--muted);font-size:17px}
+  .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;padding:14px 26px;border-radius:100px;
+    font-weight:600;font-size:15px;transition:transform .2s var(--ease),background .2s,border-color .2s;
+  }
+  .btn-primary{background:var(--gold);color:#141007}
+  .btn-primary:hover{transform:translateY(-2px);background:#ffd67e}
+  .btn-ghost{border:1px solid var(--line-2);color:var(--text)}
+  .btn-ghost:hover{transform:translateY(-2px);border-color:var(--gold);color:var(--gold)}
+  .scrollcue{
+    position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:1;
+    color:var(--muted-2);font-size:12px;letter-spacing:2px;text-transform:uppercase;
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+  }
+  .scrollcue .line{width:1px;height:40px;background:linear-gradient(var(--gold),transparent);animation:drop 2s var(--ease) infinite}
+  @keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}50.1%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  /* STATS */
+  .stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface)}
+  .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+  .stat{padding:34px 24px;text-align:center;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:none}
+  .stat b{font-family:'Anton';font-size:clamp(28px,4vw,44px);color:var(--gold);display:block;line-height:1}
+  .stat span{font-size:13px;color:var(--muted);letter-spacing:.5px;display:block;margin-top:8px}
+  @media(max-width:720px){.stats .wrap{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:none}.stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--line)}}
+
+  /* SECTION */
+  section{padding:100px 0;position:relative}
+  .sec-head{margin-bottom:48px;max-width:720px}
+  .sec-tag{color:var(--gold);font-size:13px;font-weight:600;letter-spacing:3px;text-transform:uppercase}
+  .sec-title{font-family:'Anton';font-weight:400;text-transform:uppercase;font-size:clamp(32px,5.5vw,58px);line-height:1;margin-top:14px}
+  .sec-sub{color:var(--muted);margin-top:16px;font-size:16px}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:60px;align-items:start}
+  @media(max-width:820px){.about-grid{grid-template-columns:1fr;gap:40px}}
+  .about p{color:var(--muted);font-size:17px;margin-bottom:18px}
+  .about p strong{color:var(--text);font-weight:600}
+  .about-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:30px}
+  .about-card h4{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+  .about-card .row{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+  .about-card .row:first-of-type{border-top:none}
+  .about-card .row span{color:var(--muted)}
+
+  /* SKILLS */
+  .chips{display:flex;flex-wrap:wrap;gap:12px}
+  .chip{
+    padding:11px 18px;border:1px solid var(--line-2);border-radius:100px;font-size:14.5px;font-weight:500;
+    color:var(--text);transition:all .2s var(--ease);cursor:default;background:var(--surface)
+  }
+  .chip:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+
+  /* WORK */
+  .work-block{margin-bottom:72px}
+  .work-block:last-child{margin-bottom:0}
+  .wb-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+  .wb-head h3{font-size:22px;font-weight:700}
+  .wb-head h3 .badge{font-size:12px;font-weight:600;color:var(--bg);background:var(--gold);padding:3px 10px;border-radius:100px;margin-left:10px;vertical-align:middle}
+  .wb-head .meta{color:var(--muted);font-size:14px}
+
+  .grid-short{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .grid-wide{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  @media(max-width:920px){.grid-short{grid-template-columns:repeat(2,1fr)}.grid-wide{grid-template-columns:1fr}}
+  @media(max-width:520px){.grid-short{grid-template-columns:1fr 1fr}}
+
+  .video{
+    position:relative;border-radius:14px;overflow:hidden;cursor:pointer;background:#000;
+    border:1px solid var(--line);transition:transform .25s var(--ease),border-color .25s;
+  }
+  .video:hover{transform:translateY(-4px);border-color:var(--gold)}
+  .video.short{aspect-ratio:9/16}
+  .video.wide{aspect-ratio:16/9}
+  .video img{width:100%;height:100%;object-fit:cover;opacity:.82;transition:opacity .25s,transform .5s var(--ease)}
+  .video:hover img{opacity:1;transform:scale(1.04)}
+  .video .play{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    width:60px;height:60px;border-radius:50%;border:none;cursor:pointer;
+    background:rgba(244,199,107,.94);color:#100c04;display:grid;place-items:center;
+    font-size:22px;padding-left:4px;transition:transform .2s var(--ease),background .2s;box-shadow:0 8px 30px rgba(0,0,0,.5)
+  }
+  .video:hover .play{transform:translate(-50%,-50%) scale(1.1);background:var(--gold)}
+  .video .cap{
+    position:absolute;left:0;right:0;bottom:0;padding:16px 14px 12px;
+    background:linear-gradient(transparent,rgba(0,0,0,.88));
+    font-size:13.5px;font-weight:600;pointer-events:none
+  }
+  .video iframe{width:100%;height:100%;border:0;display:block}
+
+  /* IG cards */
+  .ig-card{
+    position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;
+    border:1px solid var(--line);background:linear-gradient(160deg,#2a1633,#3a1f28,#12121a);
+    display:flex;flex-direction:column;justify-content:flex-end;padding:18px;
+    transition:transform .25s var(--ease),border-color .25s
+  }
+  .ig-card:hover{transform:translateY(-4px);border-color:var(--gold)}
+  .ig-card .igtop{position:absolute;top:14px;left:16px;font-size:12px;letter-spacing:1px;color:rgba(255,255,255,.75);display:flex;align-items:center;gap:7px}
+  .ig-card .igtop .rl{width:22px;height:22px;border:1.5px solid rgba(255,255,255,.6);border-radius:6px;display:grid;place-items:center;font-size:10px}
+  .ig-card h5{font-size:16px;font-weight:700;line-height:1.25}
+  .ig-card .go{margin-top:10px;font-size:13px;color:var(--gold);font-weight:600;display:flex;align-items:center;gap:6px}
+  .ig-card::after{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.14);backdrop-filter:blur(2px);display:block}
+  .ig-card .pl{position:absolute;top:50%;left:50%;transform:translate(-46%,-50%);z-index:1;font-size:20px;color:#fff}
+
+  /* TOOLKIT */
+  .kit{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  @media(max-width:720px){.kit{grid-template-columns:1fr}}
+  .kit-col{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px}
+  .kit-col h4{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:20px;display:flex;align-items:center;gap:10px}
+  .kit-list{display:flex;flex-wrap:wrap;gap:10px}
+  .kit-list span{padding:9px 15px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;font-size:14px;font-weight:500}
+
+  /* CONTACT */
+  #contact{background:linear-gradient(180deg,var(--bg),#0d0906);border-top:1px solid var(--line)}
+  .contact-inner{text-align:center;max-width:680px;margin:0 auto}
+  .contact-inner h2{font-family:'Anton';font-weight:400;text-transform:uppercase;font-size:clamp(34px,7vw,72px);line-height:.95}
+  .contact-inner h2 span{color:var(--gold)}
+  .contact-inner p{color:var(--muted);font-size:18px;margin:20px 0 34px}
+  .contacts{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+  .contacts a{
+    display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:100px;
+    border:1px solid var(--line-2);font-weight:600;font-size:15px;transition:all .2s var(--ease)
+  }
+  .contacts a:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+  .contacts a.mail{background:var(--gold);color:#141007;border-color:var(--gold)}
+  .contacts a.mail:hover{background:#ffd67e;color:#141007}
+
+  footer{padding:40px 0;text-align:center;color:var(--muted-2);font-size:13px;border-top:1px solid var(--line)}
+  footer .brand{font-size:15px;margin-bottom:8px}
+
+  /* reveal — visible by default; only hidden when JS is active */
+  .js .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#top" class="brand">UDAY<span>.</span>RATNA</a>
+  <div class="navlinks">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#work">Work</a>
+    <a href="#toolkit">Toolkit</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="wrap hero-inner">
+    <span class="eyebrow">Hyderabad · IIT-H → IIT-KGP</span>
+    <h1 class="name">Uday Ratna<br><span class="l2">Sekhar</span></h1>
+    <div class="roles">
+      <span>Filmmaker</span><span class="dot"></span>
+      <span>Video Editor</span><span class="dot"></span>
+      <span>Content Creator</span>
+    </div>
+    <p class="lede">I direct short films, cut scroll-stopping edits, and write content that grows channels. From 51-hour film sprints to a 100-days-100-shorts run — I show up and ship.</p>
+    <div class="cta">
+      <a href="#work" class="btn btn-primary">▶ View My Work</a>
+      <a href="#contact" class="btn btn-ghost">Get in touch</a>
+    </div>
+  </div>
+  <div class="scrollcue"><span>Scroll</span><span class="line"></span></div>
+</header>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><b>41K+</b><span>Channel Subscribers</span></div>
+    <div class="stat"><b>100</b><span>Shorts in 100 Days</span></div>
+    <div class="stat"><b>5th</b><span>Inter-IIT Filmmaking '23</span></div>
+    <div class="stat"><b>14+</b><span>Yrs on Social Media</span></div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-tag">01 — About</div>
+      <h2 class="sec-title">The story so far</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about reveal">
+        <p>I'm <strong>P Uday Ratna Sekhar</strong>, from Hyderabad. Did my <strong>BTech in EE at IIT Hyderabad</strong> and I'm now pursuing an <strong>MTech (CSDP) at IIT Kharagpur</strong>.</p>
+        <p>Since childhood I've lived in movies, TV shows, Hollywood, memes and YouTube. That obsession turned into craft — I've made short films with friends for the love of it, and I'm chasing the goal of directing a complete feature.</p>
+        <p>Along the way I became <strong>Multimedia Head</strong> and <strong>Inter-IIT Filmmaking Director & Captain</strong> at IIT-H, the main editor behind a <strong>41K+ subscriber</strong> YouTube channel, and a freelance editor for creators abroad. I stay glued to trends and write <strong>SEO-optimised hooks and scripts</strong> that make content land.</p>
+      </div>
+      <div class="about-card reveal">
+        <h4>Quick Facts</h4>
+        <div class="row"><span>Based in</span><b>Hyderabad, India</b></div>
+        <div class="row"><span>Education</span><b>IIT-H · IIT-KGP</b></div>
+        <div class="row"><span>Focus</span><b>Direction & Editing</b></div>
+        <div class="row"><span>Short-film ch.</span><b>Kadha Vinu Mawa</b></div>
+        <div class="row"><span>Open to</span><b>Freelance & Collabs</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-tag">02 — Skills</div>
+      <h2 class="sec-title">What I do</h2>
+    </div>
+    <div class="chips reveal">
+      <span class="chip">Direction</span>
+      <span class="chip">Cinematography</span>
+      <span class="chip">Professional Video Editing</span>
+      <span class="chip">Script & Content Writing</span>
+      <span class="chip">Motion Graphics</span>
+      <span class="chip">Meme Creation & Editing</span>
+      <span class="chip">Short-Form Editing</span>
+      <span class="chip">SEO Hooks & Scripts</span>
+      <span class="chip">Social Media Handling</span>
+      <span class="chip">Trend Research</span>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-tag">03 — Portfolio</div>
+      <h2 class="sec-title">Selected work</h2>
+      <p class="sec-sub">Click any thumbnail to play it right here. Instagram edits open in a new tab.</p>
+    </div>
+
+    <!-- Become a Thinker -->
+    <div class="work-block reveal">
+      <div class="wb-head">
+        <h3>Become a Thinker <span class="badge">41K+ subs</span></h3>
+        <div class="meta">Main Editor & Content Writer · YouTube Shorts</div>
+      </div>
+      <p class="sec-sub" style="margin:-8px 0 22px">Co-founded and grew the channel to 20K in 4 months, then ran a 100-days-100-shorts challenge — taking it from 20K to 35K in 100 days. A few of my best cuts:</p>
+      <div class="grid-short">
+        <div class="video short" data-id="NXFCluDxMcU"><img loading="lazy" alt="Short thumbnail"><button class="play" aria-label="Play">▶</button><div class="cap">Best Work · Short #1</div></div>
+        <div class="video short" data-id="2P08rAfaBbA"><img loading="lazy" alt="Short thumbnail"><button class="play" aria-label="Play">▶</button><div class="cap">Best Work · Short #2</div></div>
+        <div class="video short" data-id="E0FsTgjHl5g"><img loading="lazy" alt="Short thumbnail"><button class="play" aria-label="Play">▶</button><div class="cap">Best Work · Short #3</div></div>
+        <div class="video short" data-id="5Xt3Ft2hUp4"><img loading="lazy" alt="Short thumbnail"><button class="play" aria-label="Play">▶</button><div class="cap">Best Work · Short #4</div></div>
+      </div>
+      <div style="margin-top:20px">
+        <a href="https://www.youtube.com/@Become_A_Thinker" target="_blank" rel="noopener" class="btn btn-ghost">↗ Visit Become a Thinker channel</a>
+      </div>
+    </div>
+
+    <!-- Filmmaking -->
+    <div class="work-block reveal">
+      <div class="wb-head">
+        <h3>Filmmaking <span class="badge">Inter-IIT '23 · 5th</span></h3>
+        <div class="meta">Director & Script · Short Films</div>
+      </div>
+      <p class="sec-sub" style="margin:-8px 0 22px">Short films I directed for IIT Hyderabad's Inter-IIT 2023 Filmmaking entry, plus a personal short. Secured overall 5th position.</p>
+      <div class="grid-wide">
+        <div class="video wide" data-id="KB1LzEs4cyw"><img loading="lazy" alt="Film thumbnail"><button class="play" aria-label="Play">▶</button><div class="cap">Inter-IIT · 20-Day Online Filmmaking</div></div>
+        <div class="video wide" data-id="7BozN0WLdxw"><img loading="lazy" alt="Film thumbnail"><button class="play" aria-label="Play">▶</button><div class="cap">Inter-IIT · 51-Hour Offline Filmmaking</div></div>
+        <div class="video wide" data-id="udHLZzzo-kA"><img loading="lazy" alt="Film thumbnail"><button class="play" aria-label="Play">▶</button><div class="cap">Personal · Written & Directed by Me</div></div>
+        <div class="video wide" data-id="__y-7ZkT0bE"><img loading="lazy" alt="Film thumbnail"><button class="play" aria-label="Play">▶</button><div class="cap">Kadha Vinu Mawa · Short Film Promo</div></div>
+      </div>
+      <div style="margin-top:20px">
+        <a href="https://youtube.com/@kadhavinumawa" target="_blank" rel="noopener" class="btn btn-ghost">↗ Visit Kadha Vinu Mawa channel</a>
+      </div>
+    </div>
+
+    <!-- Instagram Edits -->
+    <div class="work-block reveal">
+      <div class="wb-head">
+        <h3>Social Edits <span class="badge">not_only_edits</span></h3>
+        <div class="meta">Motion Graphics · Instagram Reels</div>
+      </div>
+      <p class="sec-sub" style="margin:-8px 0 22px">Fan edits & multifandom mashups on my editing page. Tap to watch on Instagram:</p>
+      <div class="grid-short">
+        <a class="ig-card" href="https://www.instagram.com/reel/DBbaUxbSGQx/" target="_blank" rel="noopener">
+          <div class="igtop"><span class="rl">▶</span> REEL</div><div class="pl">▶</div>
+          <h5>Prabhas Birthday Edit</h5><div class="go">Watch on Instagram ↗</div>
+        </a>
+        <a class="ig-card" href="https://www.instagram.com/reel/DAtMRgBPQSE/" target="_blank" rel="noopener">
+          <div class="igtop"><span class="rl">▶</span> REEL</div><div class="pl">▶</div>
+          <h5>Virat Kohli Fan Edit</h5><div class="go">Watch on Instagram ↗</div>
+        </a>
+        <a class="ig-card" href="https://www.instagram.com/reel/DBy_C_9Sadt/" target="_blank" rel="noopener">
+          <div class="igtop"><span class="rl">▶</span> REEL</div><div class="pl">▶</div>
+          <h5>Multifandom Mashup</h5><div class="go">Watch on Instagram ↗</div>
+        </a>
+        <a class="ig-card" href="https://www.instagram.com/reel/C_oO5-3h8DC/" target="_blank" rel="noopener">
+          <div class="igtop"><span class="rl">▶</span> REEL</div><div class="pl">▶</div>
+          <h5>GoT × Saripodha Sanivaaram</h5><div class="go">Watch on Instagram ↗</div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Freelance -->
+    <div class="work-block reveal">
+      <div class="wb-head">
+        <h3>Freelance <span class="badge">Client Work</span></h3>
+        <div class="meta">Editor · Jacob C. Edmunds (US · X-niche)</div>
+      </div>
+      <p class="sec-sub" style="margin:-8px 0 22px">Edited for American YouTuber Jacob C. Edmunds — a Twitter/X-niched channel. Sample client video:</p>
+      <div class="grid-wide">
+        <div class="video wide" data-id="hjNWO_13WJI"><img loading="lazy" alt="Client video thumbnail"><button class="play" aria-label="Play">▶</button><div class="cap">Client Video · Jacob C. Edmunds</div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="toolkit">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-tag">04 — Toolkit</div>
+      <h2 class="sec-title">Tools I run</h2>
+    </div>
+    <div class="kit">
+      <div class="kit-col reveal">
+        <h4>🎬 Editing & Design</h4>
+        <div class="kit-list">
+          <span>Adobe Premiere Pro</span>
+          <span>Adobe After Effects</span>
+          <span>CapCut</span>
+          <span>Canva Pro</span>
+          <span>InShot Pro</span>
+        </div>
+      </div>
+      <div class="kit-col reveal">
+        <h4>🤖 AI · Video & Image</h4>
+        <div class="kit-list">
+          <span>Gemini Pro</span>
+          <span>ChatGPT Pro</span>
+          <span>Midjourney</span>
+          <span>Google Veo</span>
+          <span>Adobe Firefly</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact-inner">
+    <div class="reveal">
+      <h2>Let's make<br>something <span>worth watching.</span></h2>
+      <p>Open to freelance edits, film collaborations, and content work. Drop a line.</p>
+      <div class="contacts">
+        <a class="mail" href="mailto:udayratnaeditings@gmail.com">✉ udayratnaeditings@gmail.com</a>
+        <a href="tel:+919989795055">📞 +91 99897 95055</a>
+        <a href="https://www.instagram.com/uday.ratna_" target="_blank" rel="noopener">◎ @uday.ratna_</a>
+        <a href="https://www.instagram.com/not_only_edits" target="_blank" rel="noopener">✂ @not_only_edits</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="brand">UDAY<span style="color:var(--gold)">.</span>RATNA</div>
+  <div>© <span id="yr"></span> P Uday Ratna Sekhar · Filmmaker · Video Editor · Content Creator</div>
+</footer>
+
+<script>
+  // year
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // nav bg on scroll
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+  onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+
+  // YouTube thumbnails + click-to-play facade
+  document.querySelectorAll('.video[data-id]').forEach(v => {
+    const id = v.dataset.id;
+    const img = v.querySelector('img');
+    // maxres falls back to hq if unavailable
+    img.src = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+    img.onerror = () => { img.onerror = null; img.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`; };
+    const play = () => {
+      v.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1" title="Video player" allow="accelerometer;autoplay;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe>`;
+      v.style.cursor = 'default';
+    };
+    v.addEventListener('click', play);
+  });
+
+  // reveal on scroll (with fail-safe so content is never left hidden)
+  const reveals = document.querySelectorAll('.reveal');
+  const revealAll = () => reveals.forEach(el => el.classList.add('in'));
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold:.12, rootMargin:'0px 0px -8% 0px'});
+    reveals.forEach(el => io.observe(el));
+    // safety net: nothing stays invisible even if the observer misfires
+    setTimeout(revealAll, 2500);
+  } else {
+    revealAll();
+  }
+</script>
+</body>
+</html>
